@@ -1,17 +1,17 @@
-import { useState, useEffect } from 'react'
+import './App.css';
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import Landing from './pages/landing'
+import Main from './pages/main'
 
 function App() {
-  const [helloWorld, setHelloWorld] = useState();
-
-  useEffect(() => {
-    fetch('/api/hello-world')
-      .then(response => response.text())
-      .then(data => setHelloWorld(data));
-  }, []);
-
   return (
     <>
-      <p>Test: { helloWorld }</p>
+      <BrowserRouter>
+        <Routes>
+            <Route path="/" element={<Landing />} />
+            <Route path="world" element={<Main />} />
+        </Routes>
+      </BrowserRouter>
     </>
   )
 }

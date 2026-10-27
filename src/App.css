@@ -1,0 +1,52 @@
+.world-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 320px);
+    grid-auto-rows: 120px;
+    gap: 20px;
+}
+
+.world-list-entry {
+    height: 100px;
+    width: 300px;
+    padding: 10px;
+    border: 1px solid #000;
+    background-color: #00BFFF;
+}
+
+.world-list-link {
+    display: block;
+    width: fit-content;
+    height: fit-content;
+    text-decoration: none;
+    color: #000;
+}
+
+.quadrant-area {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    height: 600px;
+    width: 100%;
+    border-top: 1px solid #000;
+    border-left: 1px solid #000;
+}
+
+.quadrant {
+    border-bottom: 1px solid #000;
+    border-right: 1px solid #000;
+    padding: 10px;
+    overflow: auto;
+}
+
+.world-quadrant {
+    background-color: #00BFFF;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.land-entry {
+    border: 1px solid #000;
+    background-color: #98FB98;
+    padding: 10px;
+}
