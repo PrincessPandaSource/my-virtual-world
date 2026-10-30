@@ -9,7 +9,7 @@ function App() {
       <BrowserRouter>
         <Routes>
             <Route path="/" element={<Landing />} />
-            <Route path="world/:id/" element={<Main />} />
+            <Route path="world/:world_id/" element={<Main />} />
         </Routes>
       </BrowserRouter>
     </>

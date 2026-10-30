@@ -16,16 +16,16 @@ export default function Landing() {
         .then(json => setWorlds(json));
     }
 
+    useEffect(() => {
+        loadWorlds();
+    }, []);
+
     function addWorld() {
         fetch('/api/worlds/add', {
             method: 'POST'
         })
         .then(response => loadWorlds());
     }
-
-    useEffect(() => {
-        loadWorlds()
-    }, []);
 
     return (
         <>

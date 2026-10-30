@@ -59,8 +59,15 @@ def add_world_api():
     return new_world.name
 
 @app.route("/api/world/<int:id>")
-def user_detail(id):
+def get_world(id):
     world = db.get_or_404(World, id)
     return jsonify(world)
+
+@app.route("/api/world/<int:id>/delete")
+def delete_world(id):
+    world = db.get_or_404(World, id)
+    db.session.delete(world)
+    db.session.commit()
+    return world.name
 
 # Land API

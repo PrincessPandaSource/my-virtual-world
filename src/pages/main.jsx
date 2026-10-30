@@ -1,9 +1,39 @@
+import { useState, useEffect } from 'react'
+import { useParams } from "react-router";
+
 export default function Main() {
+    const [worldName, setWorldName] = useState('');
+    const [worldEmoji, setWorldEmoji] = useState('');
+    let { world_id } = useParams();
+
+    function obtainWorld() {
+        fetch(`/api/world/${world_id}`)
+        .then(response => response.json())
+        .then(json => {
+            console.log(json)
+            setWorldName(json.name);
+            setWorldEmoji(json.emoji_icon);
+        });
+    }
+
+    useEffect(() => {
+        obtainWorld();
+    }, []);
+
+    function deleteThisWorld() {
+        if (!confirm("Do you really want to delete this world? This CANNOT be undone.")) {
+            return;
+        }
+
+        fetch(`/api/world/${world_id}/delete`)
+        .then(response => window.open("/","_self"));
+    }
+
     return (
         <>
-            <h1>🌎 Earth</h1>
+            <h1>{worldEmoji} {worldName}</h1>
 
-            <button>Add new land</button>
+            <button>Add new land</button> <button onClick={deleteThisWorld}>Delete</button>
 
             <div className="quadrant-area">
                 <div className="quadrant world-quadrant" id="nw-quadrant">
