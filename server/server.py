@@ -44,7 +44,6 @@ def hello_world():
 @app.route("/api/worlds")
 def get_worlds():
     worlds = db.session.execute(db.select(World)).scalars().all()
-    print(worlds)
     return jsonify(worlds)
 
 @app.route("/api/worlds/add", methods=["POST"])
@@ -58,5 +57,10 @@ def add_world_api():
     db.session.commit()
 
     return new_world.name
+
+@app.route("/api/world/<int:id>")
+def user_detail(id):
+    world = db.get_or_404(World, id)
+    return jsonify(world)
 
 # Land API

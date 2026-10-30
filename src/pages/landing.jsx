@@ -10,17 +10,22 @@ export default function Landing() {
 
     const [worlds, setWorlds] = useState([]);
 
-    useEffect(() => {
+    function loadWorlds() {
         fetch('/api/worlds')
         .then(response => response.json())
         .then(json => setWorlds(json));
-    }, [worlds]);
+    }
 
     function addWorld() {
         fetch('/api/worlds/add', {
             method: 'POST'
         })
+        .then(response => loadWorlds());
     }
+
+    useEffect(() => {
+        loadWorlds()
+    }, []);
 
     return (
         <>
@@ -28,9 +33,10 @@ export default function Landing() {
             <p>Create your virtual world with its own inhabitants. Start by creating lands, either continents or islands, and then populate with countries, towns, and inhabitants. It's your own sandbox!</p>
 
             <h2>Select a world</h2>
+            <button onClick={addWorld}>Create new world</button>
             <div className="world-list">
                 {worlds.map((world) => (
-                    <a key={world.id} className="world-list-link" href="/world">
+                    <a key={world.world_id} className="world-list-link" href={`/world/${world.world_id}/`}>
                         <div className="world-list-entry">
                             <p><b>{world.emoji_icon} {world.name}</b></p>
                             <p>{world.owner}</p>
@@ -38,8 +44,6 @@ export default function Landing() {
                     </a>
                 ))}
             </div>
-
-            <button onClick={addWorld}>Create new world</button>
         </>
     )
 }
