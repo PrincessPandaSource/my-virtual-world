@@ -1,11 +1,26 @@
-import { useEffect } from 'react'
+import { useState, useEffect } from 'react'
 
 export default function Landing() {
-    useEffect(() => {
+    /*useEffect(() => {
         fetch('/api/hello-world')
         .then(response => response.text())
         .then(data => console.log(data));
     }, []);
+    This was for testing, okay?????*/
+
+    const [worlds, setWorlds] = useState([]);
+
+    useEffect(() => {
+        fetch('/api/worlds')
+        .then(response => response.json())
+        .then(json => setWorlds(json));
+    }, [worlds]);
+
+    function addWorld() {
+        fetch('/api/worlds/add', {
+            method: 'POST'
+        })
+    }
 
     return (
         <>
@@ -14,22 +29,17 @@ export default function Landing() {
 
             <h2>Select a world</h2>
             <div className="world-list">
-                <a className="world-list-link" href="/world">
-                    <div className="world-list-entry">
-                        <p><b>🌎 Earth</b></p>
-                        <p>God</p>
-                    </div>
-                </a>
-
-                <a className="world-list-link" href="/world">
-                    <div className="world-list-entry">
-                        <p><b>🦔 Mobius</b></p>
-                        <p>Sega</p>
-                    </div>
-                </a>
+                {worlds.map((world) => (
+                    <a key={world.id} className="world-list-link" href="/world">
+                        <div className="world-list-entry">
+                            <p><b>{world.emoji_icon} {world.name}</b></p>
+                            <p>{world.owner}</p>
+                        </div>
+                    </a>
+                ))}
             </div>
 
-            <button>Create new world</button>
+            <button onClick={addWorld}>Create new world</button>
         </>
     )
 }

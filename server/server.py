@@ -1,7 +1,62 @@
-from flask import Flask
+from flask import Flask, jsonify
+from flask_sqlalchemy import SQLAlchemy
+from sqlalchemy import Integer, String, ForeignKey
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from dataclasses import dataclass
+
+class Base(DeclarativeBase):
+    pass
+
+db = SQLAlchemy(model_class=Base)
+
+@dataclass
+class World(db.Model):
+    __tablename__ = "worlds"
+
+    world_id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str]
+    owner: Mapped[str]
+    emoji_icon: Mapped[str]
+
+@dataclass
+class Land(db.Model):
+    __tablename__ = "lands"
+
+    land_id: Mapped[int] = mapped_column(primary_key=True)
+    world_id: Mapped[int] = mapped_column(ForeignKey("worlds.world_id"))
+    name: Mapped[str]
+    quadrant: Mapped[str]
+    land_type: Mapped[str]
 
 app = Flask(__name__)
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///worlds.db"
+db.init_app(app)
 
+with app.app_context():
+    db.create_all()
+
+# Hello, world!
 @app.route('/api/hello-world')
 def hello_world():
     return "Hello, world!"
+
+# World API
+@app.route("/api/worlds")
+def get_worlds():
+    worlds = db.session.execute(db.select(World)).scalars().all()
+    print(worlds)
+    return jsonify(worlds)
+
+@app.route("/api/worlds/add", methods=["POST"])
+def add_world_api():
+    new_world = World(
+        name="Earth",
+        owner="God",
+        emoji_icon="🌎"
+    )
+    db.session.add(new_world)
+    db.session.commit()
+
+    return new_world.name
+
+# Land API

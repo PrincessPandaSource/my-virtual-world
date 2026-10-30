@@ -25,3 +25,4 @@ dist-ssr
 
 plan.md
 __pycache__
+server/instance
