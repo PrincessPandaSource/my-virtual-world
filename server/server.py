@@ -66,8 +66,39 @@ def get_world(id):
 @app.route("/api/world/<int:id>/delete")
 def delete_world(id):
     world = db.get_or_404(World, id)
+
+    # Delete lands
+    worlds_lands = db.session.execute(db.select(Land).filter_by(world_id=id)).scalars().all()
+    for land in worlds_lands:
+        delete_land(land.land_id)
+
+    # Delete world itself
     db.session.delete(world)
     db.session.commit()
     return world.name
 
 # Land API
+@app.route("/api/world/<int:id>/lands")
+def get_lands(id):
+    lands = db.session.execute(db.select(Land).filter_by(world_id=id)).scalars().all()
+    return jsonify(lands)
+
+@app.route("/api/world/<int:id>/lands/add", methods=["POST"])
+def add_land(id):
+    new_land = Land(
+        world_id=id,
+        name="Mu",
+        quadrant="southwest",
+        land_type="Continent"
+    )
+    db.session.add(new_land)
+    db.session.commit()
+
+    return new_land.name
+
+@app.route("/api/land/<int:id>/delete")
+def delete_land(id):
+    land = db.get_or_404(Land, id)
+    db.session.delete(land)
+    db.session.commit()
+    return land.name
