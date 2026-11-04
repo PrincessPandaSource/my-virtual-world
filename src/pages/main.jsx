@@ -1,10 +1,11 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useParams } from "react-router";
 
 export default function Main() {
     let { world_id } = useParams();
 
     const [worldName, setWorldName] = useState('');
+    const [worldOwner, setWorldOwner] = useState('');
     const [worldEmoji, setWorldEmoji] = useState('');
     const [lands, setLands] = useState({
         "northwest": [],
@@ -13,13 +14,22 @@ export default function Main() {
         "southeast": []
     });
 
+    const [editWorldName, setEditWorldName] = useState('');
+    const [editWorldOwner, setEditWorldOwner] = useState('');
+    const [editWorldEmoji, setEditWorldEmoji] = useState('');
+
+    const editWorldModalRef = useRef(null);
+
     function obtainWorld() {
         fetch(`/api/world/${world_id}`)
         .then(response => response.json())
         .then(json => {
-            //console.log(json)
             setWorldName(json.name);
+            setWorldOwner(json.owner);
             setWorldEmoji(json.emoji_icon);
+            setEditWorldName(json.name);
+            setEditWorldOwner(json.owner);
+            setEditWorldEmoji(json.emoji_icon);
         });
     }
 
@@ -50,12 +60,30 @@ export default function Main() {
         .then(response => loadLands());
     }
 
+    function editWorld(e) {
+        e.preventDefault();
+
+        const form = e.target;
+        const formData = new FormData(form);
+        formData.append("id", world_id);
+
+        editWorldModalRef.current.close();
+
+        fetch(`/api/world/${world_id}/edit`, {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => obtainWorld());
+    }
+
     function deleteThisWorld() {
         if (!confirm("Do you really want to delete this world? This CANNOT be undone.")) {
             return;
         }
 
-        fetch(`/api/world/${world_id}/delete`)
+        fetch(`/api/world/${world_id}/delete`, {
+            method: 'POST'
+        })
         .then(response => window.open("/","_self"));
     }
 
@@ -63,7 +91,7 @@ export default function Main() {
         <>
             <h1>{worldEmoji} {worldName}</h1>
 
-            <button onClick={addLand}>Add new land</button> <button onClick={deleteThisWorld}>Delete</button>
+            <button onClick={addLand}>Add new land</button> <button command="show-modal" commandfor="edit-world-modal">Edit world</button> <button onClick={deleteThisWorld}>Delete world</button>
 
             <div className="quadrant-area">
                 <div className="quadrant world-quadrant" id="nw-quadrant">
@@ -102,6 +130,28 @@ export default function Main() {
                     ))}
                 </div>
             </div>
+
+            <dialog id="edit-world-modal" ref={editWorldModalRef}>
+                <form method="post" onSubmit={editWorld}>
+                    <div>
+                        <label for="world-name">World name: </label>
+                        <input type="text" name="world-name" id="world-name" value={editWorldName} onInput={e => setEditWorldName(e.target.value)} required />
+                    </div>
+                    <div>
+                        <label for="owner-name">Owner's name: </label>
+                        <input type="text" name="owner-name" id="owner-name" value={editWorldOwner} onInput={e => setEditWorldOwner(e.target.value)} required />
+                    </div>
+                    <div>
+                        <label for="emoji-input">Emoji icon: </label>
+                        <input type="text" name="emoji-input" id="emoji-input"  value={editWorldEmoji} onInput={e => setEditWorldEmoji(e.target.value)} required />
+                    </div>
+                    <div>
+                        <input type="submit" value="Save world" />
+                    </div>
+                </form>
+
+                <button commandfor="edit-world-modal" command="close">Close</button>
+            </dialog>
         </>
     )
 }

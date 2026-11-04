@@ -63,7 +63,17 @@ def get_world(id):
     world = db.get_or_404(World, id)
     return jsonify(world)
 
-@app.route("/api/world/<int:id>/delete")
+@app.route("/api/world/<int:id>/edit", methods=["POST"])
+def edit_world(id):
+    world = db.get_or_404(World, id)
+    world.name = request.form["world-name"]
+    world.owner = request.form["owner-name"]
+    world.emoji_icon = request.form["emoji-input"]
+    db.session.commit()
+
+    return world.name
+
+@app.route("/api/world/<int:id>/delete", methods=["POST"])
 def delete_world(id):
     world = db.get_or_404(World, id)
 
@@ -96,7 +106,7 @@ def add_land(id):
 
     return new_land.name
 
-@app.route("/api/land/<int:id>/delete")
+@app.route("/api/land/<int:id>/delete", methods=["POST"])
 def delete_land(id):
     land = db.get_or_404(Land, id)
     db.session.delete(land)
