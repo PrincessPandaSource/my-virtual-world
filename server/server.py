@@ -1,4 +1,4 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import Integer, String, ForeignKey
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
@@ -49,9 +49,9 @@ def get_worlds():
 @app.route("/api/worlds/add", methods=["POST"])
 def add_world_api():
     new_world = World(
-        name="Earth",
-        owner="God",
-        emoji_icon="🌎"
+        name=request.form["world-name"],
+        owner=request.form["owner-name"],
+        emoji_icon=request.form["emoji-input"]
     )
     db.session.add(new_world)
     db.session.commit()

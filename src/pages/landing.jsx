@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 
 export default function Landing() {
     /*useEffect(() => {
@@ -9,6 +9,7 @@ export default function Landing() {
     This was for testing, okay?????*/
 
     const [worlds, setWorlds] = useState([]);
+    const modalRef = useRef(null);
 
     function loadWorlds() {
         fetch('/api/worlds')
@@ -20,11 +21,21 @@ export default function Landing() {
         loadWorlds();
     }, []);
 
-    function addWorld() {
+    function addWorld(e) {
+        e.preventDefault();
+
+        const form = e.target;
+        const formData = new FormData(form);
+
+        modalRef.current.close();
+
         fetch('/api/worlds/add', {
-            method: 'POST'
+            method: 'POST',
+            body: formData
         })
-        .then(response => loadWorlds());
+        .then(response => {
+            loadWorlds();
+        });
     }
 
     return (
@@ -33,7 +44,7 @@ export default function Landing() {
             <p>Create your virtual world with its own inhabitants. Start by creating lands, either continents or islands, and then populate with countries, towns, and inhabitants. It's your own sandbox!</p>
 
             <h2>Select a world</h2>
-            <button onClick={addWorld}>Create new world</button>
+            <button command="show-modal" commandfor="create-world-modal">Create new world</button>
             <div className="world-list">
                 {worlds.map((world) => (
                     <a key={world.world_id} className="world-list-link" href={`/world/${world.world_id}/`}>
@@ -44,6 +55,28 @@ export default function Landing() {
                     </a>
                 ))}
             </div>
+
+            <dialog id="create-world-modal" ref={modalRef}>
+                <form method="post" onSubmit={addWorld}>
+                    <div>
+                        <label for="world-name">World name: </label>
+                        <input type="text" name="world-name" id="world-name" required />
+                    </div>
+                    <div>
+                        <label for="owner-name">Your name: </label>
+                        <input type="text" name="owner-name" id="owner-name" required />
+                    </div>
+                    <div>
+                        <label for="emoji-input">Emoji icon: </label>
+                        <input type="text" name="emoji-input" id="emoji-input" required />
+                    </div>
+                    <div>
+                        <input type="submit" value="Create world" />
+                    </div>
+                </form>
+
+                <button commandfor="create-world-modal" command="close">Close</button>
+            </dialog>
         </>
     )
 }
