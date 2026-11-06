@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from 'react'
 import { useParams } from "react-router";
 
+import QuadrantSelect from '../components/quadrant-select';
+
 export default function Main() {
     let { world_id } = useParams();
 
@@ -18,6 +20,7 @@ export default function Main() {
     const [editWorldOwner, setEditWorldOwner] = useState('');
     const [editWorldEmoji, setEditWorldEmoji] = useState('');
 
+    const addLandModalRef = useRef(null);
     const editWorldModalRef = useRef(null);
 
     function obtainWorld() {
@@ -53,9 +56,17 @@ export default function Main() {
         loadLands();
     }, []);
 
-    function addLand() {
+    function addLand(e) {
+        e.preventDefault();
+
+        const form = e.target;
+        const formData = new FormData(form);
+
+        addLandModalRef.current.close();
+
         fetch(`/api/world/${world_id}/lands/add`, {
-            method: 'POST'
+            method: 'POST',
+            body: formData
         })
         .then(response => loadLands());
     }
@@ -91,7 +102,7 @@ export default function Main() {
         <>
             <h1>{worldEmoji} {worldName}</h1>
 
-            <button onClick={addLand}>Add new land</button> <button command="show-modal" commandfor="edit-world-modal">Edit world</button> <button onClick={deleteThisWorld}>Delete world</button>
+            <button command="show-modal" commandfor="add-land-modal">Add new land</button> <button command="show-modal" commandfor="edit-world-modal">Edit world</button> <button onClick={deleteThisWorld}>Delete world</button>
 
             <div className="quadrant-area">
                 <div className="quadrant world-quadrant" id="nw-quadrant">
@@ -130,6 +141,28 @@ export default function Main() {
                     ))}
                 </div>
             </div>
+
+            <dialog id="add-land-modal" ref={addLandModalRef}>
+                <form method="post" onSubmit={addLand}>
+                    <div>
+                        <label for="land-name">Land name: </label>
+                        <input type="text" name="land-name" id="land-name" required />
+                    </div>
+                    <QuadrantSelect/>
+                    <div>
+                        <label for="land-type">Type:</label>
+                        <select name="land-type" id="land-type">
+                            <option value="Continent">Continent</option>
+                            <option value="Island">Island</option>
+                        </select>
+                    </div>
+                    <div>
+                        <input type="submit" value="Add land" />
+                    </div>
+                </form>
+
+                <button commandfor="add-land-modal" command="close">Close</button>
+            </dialog>
 
             <dialog id="edit-world-modal" ref={editWorldModalRef}>
                 <form method="post" onSubmit={editWorld}>

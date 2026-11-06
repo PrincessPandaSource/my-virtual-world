@@ -97,9 +97,9 @@ def get_lands(id):
 def add_land(id):
     new_land = Land(
         world_id=id,
-        name="Mu",
-        quadrant="southwest",
-        land_type="Continent"
+        name=request.form["land-name"],
+        quadrant=request.form["quadrant"],
+        land_type=request.form["land-type"]
     )
     db.session.add(new_land)
     db.session.commit()
