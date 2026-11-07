@@ -87,28 +87,28 @@ export default function Land() {
             <button command="show-modal" commandfor="edit-land-modal">Edit land</button> <button onClick={deleteThisLand}>Delete land</button>
 
             <div className="quadrant-area">
-                <div className="quadrant world-quadrant" id="nw-quadrant">
+                <div className="quadrant land-quadrant" id="nw-quadrant">
                     {countries["northwest"].map((country) => (
                         <div key={country.country_id} className="land-entry">
                         </div>
                     ))}
                 </div>
 
-                <div className="quadrant world-quadrant" id="ne-quadrant">
+                <div className="quadrant land-quadrant" id="ne-quadrant">
                     {countries["northeast"].map((country) => (
                         <div key={country.country_id} className="land-entry">
                         </div>
                     ))}
                 </div>
 
-                <div className="quadrant world-quadrant" id="sw-quadrant">
+                <div className="quadrant land-quadrant" id="sw-quadrant">
                     {countries["southwest"].map((country) => (
                         <div key={country.country_id} className="land-entry">
                         </div>
                     ))}
                 </div>
 
-                <div className="quadrant world-quadrant" id="se-quadrant">
+                <div className="quadrant land-quadrant" id="se-quadrant">
                     {countries["southeast"].map((country) => (
                         <div key={country.country_id} className="land-entry">
                         </div>

@@ -38,11 +38,18 @@
     overflow: auto;
 }
 
-.world-quadrant {
-    background-color: #00BFFF;
+.world-quadrant, .land-quadrant {
     display: flex;
     flex-direction: column;
     gap: 10px;
+}
+
+.world-quadrant {
+    background-color: #00BFFF;
+}
+
+.land-quadrant {
+    background-color: #98FB98;
 }
 
 .land-entry {
