@@ -7,7 +7,6 @@ export default function Main() {
     let { world_id } = useParams();
 
     const [worldName, setWorldName] = useState('');
-    const [worldOwner, setWorldOwner] = useState('');
     const [worldEmoji, setWorldEmoji] = useState('');
     const [lands, setLands] = useState({
         "northwest": [],
@@ -28,7 +27,6 @@ export default function Main() {
         .then(response => response.json())
         .then(json => {
             setWorldName(json.name);
-            setWorldOwner(json.owner);
             setWorldEmoji(json.emoji_icon);
             setEditWorldName(json.name);
             setEditWorldOwner(json.owner);
@@ -76,7 +74,6 @@ export default function Main() {
 
         const form = e.target;
         const formData = new FormData(form);
-        formData.append("id", world_id);
 
         editWorldModalRef.current.close();
 
@@ -107,37 +104,45 @@ export default function Main() {
             <div className="quadrant-area">
                 <div className="quadrant world-quadrant" id="nw-quadrant">
                     {lands["northwest"].map((land) => (
-                        <div key={land.land_id} className="land-entry">
-                            <p><b>{land.name}</b></p>
-                            <p>{land.land_type}</p>
-                        </div>
+                        <a key={land.land_id} className="land-entry-link" href={`${world_id}/land/${land.land_id}`}>
+                            <div className="land-entry">
+                                <p><b>{land.name}</b></p>
+                                <p>{land.land_type}</p>
+                            </div>
+                        </a>
                     ))}
                 </div>
 
                 <div className="quadrant world-quadrant" id="ne-quadrant">
                     {lands["northeast"].map((land) => (
-                        <div key={land.land_id} className="land-entry">
-                            <p><b>{land.name}</b></p>
-                            <p>{land.land_type}</p>
-                        </div>
+                        <a key={land.land_id} className="land-entry-link" href={`${world_id}/land/${land.land_id}`}>
+                            <div className="land-entry">
+                                <p><b>{land.name}</b></p>
+                                <p>{land.land_type}</p>
+                            </div>
+                        </a>
                     ))}
                 </div>
 
                 <div className="quadrant world-quadrant" id="sw-quadrant">
                     {lands["southwest"].map((land) => (
-                        <div key={land.land_id} className="land-entry">
-                            <p><b>{land.name}</b></p>
-                            <p>{land.land_type}</p>
-                        </div>
+                        <a key={land.land_id} className="land-entry-link" href={`${world_id}/land/${land.land_id}`}>
+                            <div className="land-entry">
+                                <p><b>{land.name}</b></p>
+                                <p>{land.land_type}</p>
+                            </div>
+                        </a>
                     ))}
                 </div>
 
                 <div className="quadrant world-quadrant" id="se-quadrant">
                     {lands["southeast"].map((land) => (
-                        <div key={land.land_id} className="land-entry">
-                            <p><b>{land.name}</b></p>
-                            <p>{land.land_type}</p>
-                        </div>
+                        <a key={land.land_id} className="land-entry-link" href={`${world_id}/land/${land.land_id}`}>
+                            <div className="land-entry">
+                                <p><b>{land.name}</b></p>
+                                <p>{land.land_type}</p>
+                            </div>
+                        </a>
                     ))}
                 </div>
             </div>

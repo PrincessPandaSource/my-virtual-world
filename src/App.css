@@ -50,3 +50,9 @@
     background-color: #98FB98;
     padding: 10px;
 }
+
+.land-entry-link {
+    display: block;
+    text-decoration: none;
+    color: #000;
+}

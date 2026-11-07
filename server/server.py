@@ -106,6 +106,21 @@ def add_land(id):
 
     return new_land.name
 
+@app.route("/api/land/<int:id>")
+def get_land(id):
+    land = db.get_or_404(Land, id)
+    return jsonify(land)
+
+@app.route("/api/land/<int:id>/edit", methods=["POST"])
+def edit_land(id):
+    land = db.get_or_404(Land, id)
+    land.name = request.form["land-name"]
+    land.quadrant = request.form["quadrant"]
+    land.land_type = request.form["land-type"]
+    db.session.commit()
+
+    return land.name
+
 @app.route("/api/land/<int:id>/delete", methods=["POST"])
 def delete_land(id):
     land = db.get_or_404(Land, id)
