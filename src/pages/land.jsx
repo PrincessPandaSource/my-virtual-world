@@ -180,7 +180,7 @@ export default function Land() {
                     <QuadrantSelect selected={editLandQuadrant} onInput={e => setEditLandQuadrant(e.target.value)}/>
                     <div>
                         <label for="land-type">Type: </label>
-                        <select name="land-type" id="land-type" defaultValue={editLandType} onInput={e => setEditLandType(e.target.value)}>
+                        <select name="land-type" id="land-type" value={editLandType} onInput={e => setEditLandType(e.target.value)}>
                             <option value="Continent">Continent</option>
                             <option value="Island">Island</option>
                         </select>
