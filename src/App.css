@@ -48,8 +48,12 @@
     background-color: #00BFFF;
 }
 
-.land-quadrant {
+.land-quadrant, .land-entry {
     background-color: #98FB98;
+}
+
+.country-quadrant, .country-entry {
+    background-color: #B22222;
 }
 
 .quadrant-entry {
@@ -57,17 +61,19 @@
     padding: 10px;
 }
 
-.land-entry {
-    background-color: #98FB98;
-}
-
 .country-entry {
-    background-color: #B22222;
     color: #fff;
 }
 
-.land-entry-link {
+.land-entry-link, .country-entry-link {
     display: block;
     text-decoration: none;
+}
+
+.land-entry-link {
     color: #000;
+}
+
+.country-entry-link {
+    color: #fff;
 }

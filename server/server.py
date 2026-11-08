@@ -171,7 +171,7 @@ def get_country(id):
 
 @app.route("/api/country/<int:id>/edit", methods=["POST"])
 def edit_country(id):
-    country = db.get_or_404(Land, id)
+    country = db.get_or_404(Country, id)
     country.name = request.form["country-name"]
     country.quadrant = request.form["quadrant"]
     country.emoji_icon = request.form["emoji-input"]

@@ -121,33 +121,41 @@ export default function Land() {
             <div className="quadrant-area">
                 <div className="quadrant land-quadrant" id="nw-quadrant">
                     {countries["northwest"].map((country) => (
-                        <div key={country.country_id} className="quadrant-entry country-entry">
-                            <p><b>{country.emoji_icon} {country.name}</b></p>
-                        </div>
+                        <a key={country.country_id} className="country-entry-link" href={`${land_id}/country/${country.country_id}`}>
+                            <div key={country.country_id} className="quadrant-entry country-entry">
+                                <p><b>{country.emoji_icon} {country.name}</b></p>
+                            </div>
+                        </a>
                     ))}
                 </div>
 
                 <div className="quadrant land-quadrant" id="ne-quadrant">
                     {countries["northeast"].map((country) => (
-                        <div key={country.country_id} className="quadrant-entry country-entry">
-                            <p><b>{country.emoji_icon} {country.name}</b></p>
-                        </div>
+                        <a key={country.country_id} className="country-entry-link" href={`${land_id}/country/${country.country_id}`}>
+                            <div key={country.country_id} className="quadrant-entry country-entry">
+                                <p><b>{country.emoji_icon} {country.name}</b></p>
+                            </div>
+                        </a>
                     ))}
                 </div>
 
                 <div className="quadrant land-quadrant" id="sw-quadrant">
                     {countries["southwest"].map((country) => (
-                        <div key={country.country_id} className="quadrant-entry country-entry">
-                            <p><b>{country.emoji_icon} {country.name}</b></p>
-                        </div>
+                        <a key={country.country_id} className="country-entry-link" href={`${land_id}/country/${country.country_id}`}>
+                            <div key={country.country_id} className="quadrant-entry country-entry">
+                                <p><b>{country.emoji_icon} {country.name}</b></p>
+                            </div>
+                        </a>
                     ))}
                 </div>
 
                 <div className="quadrant land-quadrant" id="se-quadrant">
                     {countries["southeast"].map((country) => (
-                        <div key={country.country_id} className="quadrant-entry country-entry">
-                            <p><b>{country.emoji_icon} {country.name}</b></p>
-                        </div>
+                        <a key={country.country_id} className="country-entry-link" href={`${land_id}/country/${country.country_id}`}>
+                            <div key={country.country_id} className="quadrant-entry country-entry">
+                                <p><b>{country.emoji_icon} {country.name}</b></p>
+                            </div>
+                        </a>
                     ))}
                 </div>
             </div>
