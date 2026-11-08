@@ -28,6 +28,16 @@ class Land(db.Model):
     quadrant: Mapped[str]
     land_type: Mapped[str]
 
+@dataclass
+class Country(db.Model):
+    __tablename__ = "countries"
+
+    country_id: Mapped[int] = mapped_column(primary_key=True)
+    land_id: Mapped[int] = mapped_column(ForeignKey("lands.land_id"))
+    name: Mapped[str]
+    quadrant: Mapped[str]
+    emoji_icon: Mapped[str]
+
 app = Flask(__name__)
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///worlds.db"
 db.init_app(app)
@@ -124,6 +134,54 @@ def edit_land(id):
 @app.route("/api/land/<int:id>/delete", methods=["POST"])
 def delete_land(id):
     land = db.get_or_404(Land, id)
+
+    # Delete countries
+    lands_countries = db.session.execute(db.select(Country).filter_by(land_id=id)).scalars().all()
+    for country in lands_countries:
+        delete_country(country.country_id)
+
+    # Delete land itself        
     db.session.delete(land)
     db.session.commit()
     return land.name
+
+# Country API
+@app.route("/api/land/<int:id>/countries")
+def get_countries(id):
+    countries = db.session.execute(db.select(Country).filter_by(land_id=id)).scalars().all()
+    return jsonify(countries)
+
+@app.route("/api/land/<int:id>/countries/add", methods=["POST"])
+def add_country(id):
+    new_country = Country(
+        land_id=id,
+        name=request.form["country-name"],
+        quadrant=request.form["quadrant"],
+        emoji_icon=request.form["emoji-input"]
+    )
+    db.session.add(new_country)
+    db.session.commit()
+
+    return new_country.name
+
+@app.route("/api/country/<int:id>")
+def get_country(id):
+    country = db.get_or_404(Country, id)
+    return jsonify(country)
+
+@app.route("/api/country/<int:id>/edit", methods=["POST"])
+def edit_country(id):
+    country = db.get_or_404(Land, id)
+    country.name = request.form["country-name"]
+    country.quadrant = request.form["quadrant"]
+    country.emoji_icon = request.form["emoji-input"]
+    db.session.commit()
+
+    return country.name
+
+@app.route("/api/country/<int:id>/delete", methods=["POST"])
+def delete_country(id):
+    country = db.get_or_404(Country, id)
+    db.session.delete(country)
+    db.session.commit()
+    return country.name

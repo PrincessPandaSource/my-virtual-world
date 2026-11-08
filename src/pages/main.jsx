@@ -105,7 +105,7 @@ export default function Main() {
                 <div className="quadrant world-quadrant" id="nw-quadrant">
                     {lands["northwest"].map((land) => (
                         <a key={land.land_id} className="land-entry-link" href={`${world_id}/land/${land.land_id}`}>
-                            <div className="land-entry">
+                            <div className="quadrant-entry land-entry">
                                 <p><b>{land.name}</b></p>
                                 <p>{land.land_type}</p>
                             </div>
@@ -116,7 +116,7 @@ export default function Main() {
                 <div className="quadrant world-quadrant" id="ne-quadrant">
                     {lands["northeast"].map((land) => (
                         <a key={land.land_id} className="land-entry-link" href={`${world_id}/land/${land.land_id}`}>
-                            <div className="land-entry">
+                            <div className="quadrant-entry land-entry">
                                 <p><b>{land.name}</b></p>
                                 <p>{land.land_type}</p>
                             </div>
@@ -127,7 +127,7 @@ export default function Main() {
                 <div className="quadrant world-quadrant" id="sw-quadrant">
                     {lands["southwest"].map((land) => (
                         <a key={land.land_id} className="land-entry-link" href={`${world_id}/land/${land.land_id}`}>
-                            <div className="land-entry">
+                            <div className="quadrant-entry land-entry">
                                 <p><b>{land.name}</b></p>
                                 <p>{land.land_type}</p>
                             </div>
@@ -138,7 +138,7 @@ export default function Main() {
                 <div className="quadrant world-quadrant" id="se-quadrant">
                     {lands["southeast"].map((land) => (
                         <a key={land.land_id} className="land-entry-link" href={`${world_id}/land/${land.land_id}`}>
-                            <div className="land-entry">
+                            <div className="quadrant-entry land-entry">
                                 <p><b>{land.name}</b></p>
                                 <p>{land.land_type}</p>
                             </div>

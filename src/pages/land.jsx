@@ -23,6 +23,7 @@ export default function Land() {
     const [editLandQuadrant, setEditLandQuadrant] = useState('');
     const [editLandType, setEditLandType] = useState('');
 
+    const addCountryModalRef = useRef(null);
     const editLandModalRef = useRef(null);
 
     function obtainLand() {
@@ -47,10 +48,41 @@ export default function Land() {
         });
     }
 
+    function loadCountries() {
+        fetch(`/api/land/${land_id}/countries`)
+        .then(response => response.json())
+        .then(json => {
+            let countries_dict = {
+                "northwest": [],
+                "northeast": [],
+                "southwest": [],
+                "southeast": []
+            };
+            json.forEach((el) => countries_dict[el.quadrant].push(el));
+            setCountries(countries_dict);
+        });
+    }
+
     useEffect(() => {
         obtainLand();
         obtainWorldInfo();
+        loadCountries();
     }, []);
+
+    function addCountry(e) {
+        e.preventDefault();
+
+        const form = e.target;
+        const formData = new FormData(form);
+
+        addCountryModalRef.current.close();
+
+        fetch(`/api/land/${land_id}/countries/add`, {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => loadCountries());
+    }
 
     function editLand(e) {
         e.preventDefault();
@@ -84,37 +116,60 @@ export default function Land() {
             <h1>{landName}</h1>
             <p>{landType} in the {landQuadrant.toLowerCase()} of {worldName}</p>
 
-            <button command="show-modal" commandfor="edit-land-modal">Edit land</button> <button onClick={deleteThisLand}>Delete land</button>
+            <button command="show-modal" commandfor="add-country-modal">Add new country</button> <button command="show-modal" commandfor="edit-land-modal">Edit land</button> <button onClick={deleteThisLand}>Delete land</button>
 
             <div className="quadrant-area">
                 <div className="quadrant land-quadrant" id="nw-quadrant">
                     {countries["northwest"].map((country) => (
-                        <div key={country.country_id} className="land-entry">
+                        <div key={country.country_id} className="quadrant-entry country-entry">
+                            <p><b>{country.emoji_icon} {country.name}</b></p>
                         </div>
                     ))}
                 </div>
 
                 <div className="quadrant land-quadrant" id="ne-quadrant">
                     {countries["northeast"].map((country) => (
-                        <div key={country.country_id} className="land-entry">
+                        <div key={country.country_id} className="quadrant-entry country-entry">
+                            <p><b>{country.emoji_icon} {country.name}</b></p>
                         </div>
                     ))}
                 </div>
 
                 <div className="quadrant land-quadrant" id="sw-quadrant">
                     {countries["southwest"].map((country) => (
-                        <div key={country.country_id} className="land-entry">
+                        <div key={country.country_id} className="quadrant-entry country-entry">
+                            <p><b>{country.emoji_icon} {country.name}</b></p>
                         </div>
                     ))}
                 </div>
 
                 <div className="quadrant land-quadrant" id="se-quadrant">
                     {countries["southeast"].map((country) => (
-                        <div key={country.country_id} className="land-entry">
+                        <div key={country.country_id} className="quadrant-entry country-entry">
+                            <p><b>{country.emoji_icon} {country.name}</b></p>
                         </div>
                     ))}
                 </div>
             </div>
+
+            <dialog id="add-country-modal" ref={addCountryModalRef}>
+                <form method="post" onSubmit={addCountry}>
+                    <div>
+                        <label for="country-name">Country name: </label>
+                        <input type="text" name="country-name" id="country-name" required />
+                    </div>
+                    <QuadrantSelect/>
+                    <div>
+                        <label for="emoji-input">Emoji icon: </label>
+                        <input type="text" name="emoji-input" id="emoji-input" required />
+                    </div>
+                    <div>
+                        <input type="submit" value="Add country" />
+                    </div>
+                </form>
+
+                <button commandfor="add-country-modal" command="close">Close</button>
+            </dialog>
 
             <dialog id="edit-land-modal" ref={editLandModalRef}>
                 <form method="post" onSubmit={editLand}>
