@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { useParams } from "react-router";
 
 import QuadrantSelect from '../components/quadrant-select';
+import BiomeSelect from '../components/biome-select';
 
 export default function Country() {
     let { world_id, land_id, country_id } = useParams();
@@ -25,7 +26,7 @@ export default function Country() {
     const [editCountryQuadrant, setEditCountryQuadrant] = useState('');
     const [editCountryEmoji, setEditCountryEmoji] = useState('');
 
-    /*const addTownModalRef = useRef(null);*/
+    const addTownModalRef = useRef(null);
     const editCountryModalRef = useRef(null);
 
     function obtainCountry() {
@@ -58,42 +59,42 @@ export default function Country() {
         });
     }
 
-    /*function loadTowns() {
-        fetch(`/api/land/${land_id}/countries`)
+    function loadTowns() {
+        fetch(`/api/country/${country_id}/towns`)
         .then(response => response.json())
         .then(json => {
-            let countries_dict = {
+            let towns_dict = {
                 "northwest": [],
                 "northeast": [],
                 "southwest": [],
                 "southeast": []
             };
-            json.forEach((el) => countries_dict[el.quadrant].push(el));
-            setCountries(countries_dict);
+            json.forEach((el) => towns_dict[el.quadrant].push(el));
+            setTowns(towns_dict);
         });
-    }*/
+    }
 
     useEffect(() => {
         obtainCountry();
         obtainWorldInfo();
         obtainLandInfo();
-        /*loadTowns();*/
+        loadTowns();
     }, []);
 
-    /*function addTown(e) {
+    function addTown(e) {
         e.preventDefault();
 
         const form = e.target;
         const formData = new FormData(form);
 
-        addCountryModalRef.current.close();
+        addTownModalRef.current.close();
 
-        fetch(`/api/land/${land_id}/countries/add`, {
+        fetch(`/api/country/${country_id}/towns/add`, {
             method: 'POST',
             body: formData
         })
         .then(response => loadTowns());
-    }*/
+    }
 
     function editCountry(e) {
         e.preventDefault();
@@ -127,60 +128,69 @@ export default function Country() {
             <h1>{countryEmoji} {countryName}</h1>
             <p>Country in the {countryQuadrant.toLowerCase()} of {landName}</p>
 
-            {/*<button command="show-modal" commandfor="add-country-modal">Add new country</button>*/} <button command="show-modal" commandfor="edit-country-modal">Edit country</button> <button onClick={deleteThisCountry}>Delete country</button>
+            <button command="show-modal" commandfor="add-town-modal">Add new town</button> <button command="show-modal" commandfor="edit-country-modal">Edit country</button> <button onClick={deleteThisCountry}>Delete country</button>
 
             <div className="quadrant-area">
                 <div className="quadrant country-quadrant" id="nw-quadrant">
-                    {towns["northwest"].map((country) => (
-                        <div key={country.country_id} className="quadrant-entry country-entry">
-                            <p><b>{country.emoji_icon} {country.name}</b></p>
-                        </div>
+                    {towns["northwest"].map((town) => (
+                        <a key={town.town_id} className="country-entry-link" href={`${country_id}/town/${town.town_id}`}>
+                            <div key={town.town_id} className="quadrant-entry town-entry">
+                                <p><b>{town.name}</b></p>
+                                <p>{town.biome}</p>
+                            </div>
+                        </a>
                     ))}
                 </div>
 
                 <div className="quadrant country-quadrant" id="ne-quadrant">
-                    {towns["northeast"].map((country) => (
-                        <div key={country.country_id} className="quadrant-entry country-entry">
-                            <p><b>{country.emoji_icon} {country.name}</b></p>
-                        </div>
+                    {towns["northeast"].map((town) => (
+                        <a key={town.town_id} className="country-entry-link" href={`${country_id}/town/${town.town_id}`}>
+                            <div key={town.town_id} className="quadrant-entry town-entry">
+                                <p><b>{town.name}</b></p>
+                                <p>{town.biome}</p>
+                            </div>
+                        </a>
                     ))}
                 </div>
 
                 <div className="quadrant country-quadrant" id="sw-quadrant">
-                    {towns["southwest"].map((country) => (
-                        <div key={country.country_id} className="quadrant-entry country-entry">
-                            <p><b>{country.emoji_icon} {country.name}</b></p>
-                        </div>
+                    {towns["southwest"].map((town) => (
+                        <a key={town.town_id} className="country-entry-link" href={`${country_id}/town/${town.town_id}`}>
+                            <div key={town.town_id} className="quadrant-entry town-entry">
+                                <p><b>{town.name}</b></p>
+                                <p>{town.biome}</p>
+                            </div>
+                        </a>
                     ))}
                 </div>
 
                 <div className="quadrant country-quadrant" id="se-quadrant">
-                    {towns["southeast"].map((country) => (
-                        <div key={country.country_id} className="quadrant-entry country-entry">
-                            <p><b>{country.emoji_icon} {country.name}</b></p>
-                        </div>
+                    {towns["southeast"].map((town) => (
+                        <a key={town.town_id} className="country-entry-link" href={`${country_id}/town/${town.town_id}`}>
+                            <div key={town.town_id} className="quadrant-entry town-entry">
+                                <p><b>{town.name}</b></p>
+                                <p>{town.biome}</p>
+                            </div>
+                        </a>
                     ))}
                 </div>
             </div>
 
-            {/*<dialog id="add-country-modal" ref={addCountryModalRef}>
-                <form method="post" onSubmit={addCountry}>
+            <dialog id="add-town-modal" ref={addTownModalRef}>
+                <form method="post" onSubmit={addTown}>
                     <div>
-                        <label for="country-name">Country name: </label>
-                        <input type="text" name="country-name" id="country-name" required />
+                        <label for="town-name">Town name: </label>
+                        <input type="text" name="town-name" id="town-name" required />
                     </div>
                     <QuadrantSelect/>
+                    <BiomeSelect/>
                     <div>
-                        <label for="emoji-input">Emoji icon: </label>
-                        <input type="text" name="emoji-input" id="emoji-input" required />
-                    </div>
-                    <div>
-                        <input type="submit" value="Add country" />
+                        <input type="submit" value="Add town" />
                     </div>
                 </form>
 
                 <button commandfor="add-country-modal" command="close">Close</button>
-            </dialog>*/}
+            </dialog>
 
             <dialog id="edit-country-modal" ref={editCountryModalRef}>
                 <form method="post" onSubmit={editCountry}>

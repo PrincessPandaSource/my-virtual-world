@@ -56,12 +56,16 @@
     background-color: #B22222;
 }
 
+.town-quadrant, .town-entry {
+    background-color: #8B4513;
+}
+
 .quadrant-entry {
     border: 1px solid #000;
     padding: 10px;
 }
 
-.country-entry {
+.country-entry, .country-entry-link  {
     color: #fff;
 }
 
@@ -72,8 +76,4 @@
 
 .land-entry-link {
     color: #000;
-}
-
-.country-entry-link {
-    color: #fff;
 }

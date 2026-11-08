@@ -38,6 +38,16 @@ class Country(db.Model):
     quadrant: Mapped[str]
     emoji_icon: Mapped[str]
 
+@dataclass
+class Town(db.Model):
+    __tablename__ = "towns"
+
+    town_id: Mapped[int] = mapped_column(primary_key=True)
+    country_id: Mapped[int] = mapped_column(ForeignKey("countries.country_id"))
+    name: Mapped[str]
+    quadrant: Mapped[str]
+    biome: Mapped[str]
+
 app = Flask(__name__)
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///worlds.db"
 db.init_app(app)
@@ -185,3 +195,44 @@ def delete_country(id):
     db.session.delete(country)
     db.session.commit()
     return country.name
+
+# Town API
+@app.route("/api/country/<int:id>/towns")
+def get_towns(id):
+    countries = db.session.execute(db.select(Town).filter_by(country_id=id)).scalars().all()
+    return jsonify(countries)
+
+@app.route("/api/country/<int:id>/towns/add", methods=["POST"])
+def add_town(id):
+    new_town = Town(
+        country_id=id,
+        name=request.form["town-name"],
+        quadrant=request.form["quadrant"],
+        biome=request.form["biome"]
+    )
+    db.session.add(new_town)
+    db.session.commit()
+
+    return new_town.name
+
+@app.route("/api/town/<int:id>")
+def get_town(id):
+    town = db.get_or_404(Town, id)
+    return jsonify(town)
+
+@app.route("/api/town/<int:id>/edit", methods=["POST"])
+def edit_town(id):
+    town = db.get_or_404(Town, id)
+    town.name = request.form["town-name"]
+    town.quadrant = request.form["quadrant"]
+    town.biome = request.form["biome"]
+    db.session.commit()
+
+    return town.name
+
+@app.route("/api/town/<int:id>/delete", methods=["POST"])
+def delete_town(id):
+    town = db.get_or_404(Town, id)
+    db.session.delete(town)
+    db.session.commit()
+    return town.name
