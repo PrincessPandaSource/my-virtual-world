@@ -47,7 +47,7 @@ export default function Landing() {
             <button command="show-modal" commandfor="create-world-modal">Create new world</button>
             <div className="world-list">
                 {worlds.map((world) => (
-                    <a key={world.world_id} className="world-list-link" href={`/world/${world.world_id}/`}>
+                    <a key={world.world_id} className="world-list-link" href={`/world/${world.world_id}`}>
                         <div className="world-list-entry">
                             <p><b>{world.emoji_icon} {world.name}</b></p>
                             <p>{world.owner}</p>
