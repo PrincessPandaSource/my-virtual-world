@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { useParams } from "react-router";
 
 import QuadrantSelect from '../components/quadrant-select';
+import BiomeSelect from '../components/biome-select';
 
 export default function Town() {
     let { world_id, land_id, country_id, town_id } = useParams();
@@ -29,7 +30,7 @@ export default function Town() {
     const [editTownBiome, setEditTownBiome] = useState('');
 
     /*const addInhabitantModalRef = useRef(null);*/
-    /*const editTownModalRef = useRef(null);*/
+    const editTownModalRef = useRef(null);
 
     function obtainTown() {
         fetch(`/api/town/${town_id}`)
@@ -106,33 +107,33 @@ export default function Town() {
             body: formData
         })
         .then(response => loadTowns());
-    }
+    }*/
 
-    function editCountry(e) {
+    function editTown(e) {
         e.preventDefault();
 
         const form = e.target;
         const formData = new FormData(form);
 
-        editCountryModalRef.current.close();
+        editTownModalRef.current.close();
 
-        fetch(`/api/country/${country_id}/edit`, {
+        fetch(`/api/town/${town_id}/edit`, {
             method: 'POST',
             body: formData
         })
-        .then(response => obtainCountry());
+        .then(response => obtainTown());
     }
 
-    function deleteThisCountry() {
-        if (!confirm("Do you really want to delete this country? This CANNOT be undone.")) {
+    function deleteThisTown() {
+        if (!confirm("Do you really want to delete this town? This CANNOT be undone.")) {
             return;
         }
 
-        fetch(`/api/country/${country_id}/delete`, {
+        fetch(`/api/town/${town_id}/delete`, {
             method: 'POST'
         })
-        .then(response => window.open(`/world/${world_id}/land/${land_id}`,"_self"));
-    }*/
+        .then(response => window.open(`/world/${world_id}/land/${land_id}/country/${country_id}`,"_self"));
+    }
 
     return (
         <>  
@@ -140,7 +141,7 @@ export default function Town() {
             <h1>{townName}</h1>
             <p>{townBiome} town in the {townQuadrant.toLowerCase()} of {countryName}</p>
 
-            {/*<button command="show-modal" commandfor="add-country-modal">Add new country</button> <button command="show-modal" commandfor="edit-country-modal">Edit country</button> <button onClick={deleteThisCountry}>Delete country</button>*/}
+            {/*<button command="show-modal" commandfor="add-country-modal">Add new country</button>*/} <button command="show-modal" commandfor="edit-town-modal">Edit town</button> <button onClick={deleteThisTown}>Delete town</button>
 
             <div className="quadrant-area">
                 <div className="quadrant town-quadrant" id="nw-quadrant">
@@ -193,26 +194,23 @@ export default function Town() {
                 </form>
 
                 <button commandfor="add-country-modal" command="close">Close</button>
-            </dialog>
+            </dialog>*/}
 
-            <dialog id="edit-country-modal" ref={editCountryModalRef}>
-                <form method="post" onSubmit={editCountry}>
+            <dialog id="edit-town-modal" ref={editTownModalRef}>
+                <form method="post" onSubmit={editTown}>
                     <div>
-                        <label for="country-name">Country name: </label>
-                        <input type="text" name="country-name" id="country-name" value={editCountryName} onInput={e => setEditCountryName(e.target.value)} required />
+                        <label for="town-name">Country name: </label>
+                        <input type="text" name="town-name" id="town-name" value={editTownName} onInput={e => setEditTownName(e.target.value)} required />
                     </div>
-                    <QuadrantSelect selected={editCountryQuadrant} onInput={e => setEditCountryQuadrant(e.target.value)}/>
+                    <QuadrantSelect selected={editTownQuadrant} onInput={e => setEditTownQuadrant(e.target.value)}/>
+                    <BiomeSelect selected={editTownBiome} onInput={e => setEditTownBiome(e.target.value)}/>
                     <div>
-                        <label for="emoji-input">Emoji icon: </label>
-                        <input type="text" name="emoji-input" id="emoji-input"  value={editCountryEmoji} onInput={e => setEditCountryEmoji(e.target.value)} required />
-                    </div>
-                    <div>
-                        <input type="submit" value="Save country" />
+                        <input type="submit" value="Save town" />
                     </div>
                 </form>
 
-                <button commandfor="edit-country-modal" command="close">Close</button>
-            </dialog>*/}
+                <button commandfor="edit-town-modal" command="close">Close</button>
+            </dialog>
         </>
     )
 }

@@ -192,6 +192,13 @@ def edit_country(id):
 @app.route("/api/country/<int:id>/delete", methods=["POST"])
 def delete_country(id):
     country = db.get_or_404(Country, id)
+
+    # Delete towns
+    countries_towns = db.session.execute(db.select(Town).filter_by(country_id=id)).scalars().all()
+    for town in countries_towns:
+        delete_town(town.town_id)
+
+    # Delete country itself
     db.session.delete(country)
     db.session.commit()
     return country.name

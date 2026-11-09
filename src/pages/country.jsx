@@ -189,7 +189,7 @@ export default function Country() {
                     </div>
                 </form>
 
-                <button commandfor="add-country-modal" command="close">Close</button>
+                <button commandfor="add-town-modal" command="close">Close</button>
             </dialog>
 
             <dialog id="edit-country-modal" ref={editCountryModalRef}>
