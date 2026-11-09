@@ -1,6 +1,6 @@
-from flask import Flask, jsonify, request
+from flask import Flask, json, request
 from flask_sqlalchemy import SQLAlchemy
-from sqlalchemy import Integer, String, ForeignKey
+from sqlalchemy import Integer, String, ForeignKey, func
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from dataclasses import dataclass
 
@@ -64,7 +64,14 @@ def hello_world():
 @app.route("/api/worlds")
 def get_worlds():
     worlds = db.session.execute(db.select(World)).scalars().all()
-    return jsonify(worlds)
+    json_dump = json.dumps(worlds)
+    json_obj = json.loads(json_dump)
+
+    # Get amount of lands per world
+    for item in json_obj:
+        item['land_num'] = count_worlds_lands(item['world_id'])
+
+    return json.jsonify(json_obj)
 
 @app.route("/api/worlds/add", methods=["POST"])
 def add_world_api():
@@ -81,7 +88,7 @@ def add_world_api():
 @app.route("/api/world/<int:id>")
 def get_world(id):
     world = db.get_or_404(World, id)
-    return jsonify(world)
+    return json.jsonify(world)
 
 @app.route("/api/world/<int:id>/edit", methods=["POST"])
 def edit_world(id):
@@ -111,7 +118,12 @@ def delete_world(id):
 @app.route("/api/world/<int:id>/lands")
 def get_lands(id):
     lands = db.session.execute(db.select(Land).filter_by(world_id=id)).scalars().all()
-    return jsonify(lands)
+    return json.jsonify(lands)
+
+@app.route("/api/world/<int:id>/lands/count")
+def count_worlds_lands(id):
+    count = db.session.execute(db.select(func.count("lands.land_id")).select_from(Land).filter_by(world_id=id)).scalar_one()
+    return str(count)
 
 @app.route("/api/world/<int:id>/lands/add", methods=["POST"])
 def add_land(id):
@@ -129,7 +141,7 @@ def add_land(id):
 @app.route("/api/land/<int:id>")
 def get_land(id):
     land = db.get_or_404(Land, id)
-    return jsonify(land)
+    return json.jsonify(land)
 
 @app.route("/api/land/<int:id>/edit", methods=["POST"])
 def edit_land(id):
@@ -159,7 +171,7 @@ def delete_land(id):
 @app.route("/api/land/<int:id>/countries")
 def get_countries(id):
     countries = db.session.execute(db.select(Country).filter_by(land_id=id)).scalars().all()
-    return jsonify(countries)
+    return json.jsonify(countries)
 
 @app.route("/api/land/<int:id>/countries/add", methods=["POST"])
 def add_country(id):
@@ -177,7 +189,7 @@ def add_country(id):
 @app.route("/api/country/<int:id>")
 def get_country(id):
     country = db.get_or_404(Country, id)
-    return jsonify(country)
+    return json.jsonify(country)
 
 @app.route("/api/country/<int:id>/edit", methods=["POST"])
 def edit_country(id):
@@ -207,7 +219,7 @@ def delete_country(id):
 @app.route("/api/country/<int:id>/towns")
 def get_towns(id):
     countries = db.session.execute(db.select(Town).filter_by(country_id=id)).scalars().all()
-    return jsonify(countries)
+    return json.jsonify(countries)
 
 @app.route("/api/country/<int:id>/towns/add", methods=["POST"])
 def add_town(id):
@@ -225,7 +237,7 @@ def add_town(id):
 @app.route("/api/town/<int:id>")
 def get_town(id):
     town = db.get_or_404(Town, id)
-    return jsonify(town)
+    return json.jsonify(town)
 
 @app.route("/api/town/<int:id>/edit", methods=["POST"])
 def edit_town(id):
