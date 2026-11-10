@@ -126,6 +126,23 @@ def get_world_stats(id):
     towns_by_biome = [{"biome": tuple[0], "count": tuple[1]} for tuple in towns_by_biome]
     stats["towns_by_biome"] = towns_by_biome
 
+    # Nested list (directory) of lands and their countries and towns
+    land_list = []
+    land_list_extract = db.session.execute(db.select(Land.land_id, Land.name).filter(Land.world_id==id)).all()
+    country_list = db.session.execute(db.select(Country.country_id, Country.name, Land.land_id).join(Land).filter(Land.world_id==id)).all()
+    town_list = db.session.execute(db.select(Town.town_id, Town.name, Country.country_id).join(Country).join(Land).filter(Land.world_id==id)).all()
+    for idx, land in enumerate(land_list_extract):
+        land_id = land[0]
+
+        land_list.append({
+            "id": land_id,
+            "name": land[1],
+            "countries": []
+        })
+
+        land_list[idx]["countries"] = [{"id": country[0], "name": country[1], "towns": [{"id": town[0], "name": town[1]} for town in town_list if town[2] == country[0]]} for country in country_list if country[2] == land_id]
+    stats["land_direct"] = land_list
+
     return json.jsonify(stats)
 
 # Land API

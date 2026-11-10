@@ -13,6 +13,7 @@ export default function Statistics() {
     const [continentNum, setContinentNum] = useState(0);
     const [islandNum, setIslandNum] = useState(0);
     const [townsByBiome, setTownsByBiome] = useState([]);
+    const [landDirect, setLandDirect] = useState([]);
 
     function obtainWorld() {
         fetch(`/api/world/${world_id}`)
@@ -33,6 +34,7 @@ export default function Statistics() {
             setContinentNum(json.continent_num);
             setIslandNum(json.island_num);
             setTownsByBiome(json.towns_by_biome);
+            setLandDirect(json.land_direct);
         });
     }
 
@@ -66,6 +68,29 @@ export default function Statistics() {
                         )}
                     </ul>
                 </li>
+            </ul>
+
+            <h3>Full area directory</h3>
+            <ul>
+                {landDirect.map(land => 
+                    <li>
+                        <a href={`/world/${world_id}/land/${land.id}`}>{land.name}</a>
+                        <ul>
+                            {land.countries.map(country =>
+                                <li>
+                                    <a href={`/world/${world_id}/land/${land.id}/country/${country.id}`}>{country.name}</a>
+                                    <ul>
+                                        {country.towns.map(town =>
+                                            <li>
+                                                <a href={`/world/${world_id}/land/${land.id}/country/${country.id}/town/${town.id}`}>{town.name}</a>
+                                            </li>
+                                        )}
+                                    </ul>
+                                </li>
+                            )}
+                        </ul>
+                    </li>
+                )}
             </ul>
         </>
     )
