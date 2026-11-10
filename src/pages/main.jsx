@@ -99,7 +99,7 @@ export default function Main() {
         <>
             <h1>{worldEmoji} {worldName}</h1>
 
-            <button command="show-modal" commandfor="add-land-modal">Add new land</button> <button command="show-modal" commandfor="edit-world-modal">Edit world</button> <button onClick={deleteThisWorld}>Delete world</button>
+            <button command="show-modal" commandfor="add-land-modal">Add new land</button> <button command="show-modal" commandfor="edit-world-modal">Edit world</button> <button onClick={deleteThisWorld}>Delete world</button> <a href={`${world_id}/stats`}>Stats</a>
 
             <div className="quadrant-area">
                 <div className="quadrant world-quadrant" id="nw-quadrant">

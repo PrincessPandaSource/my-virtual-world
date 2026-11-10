@@ -1,0 +1,45 @@
+import { useState, useEffect, useRef } from 'react'
+import { useParams } from "react-router";
+
+export default function Statistics() {
+    let { world_id } = useParams();
+
+    const [worldName, setWorldName] = useState('');
+    const [worldEmoji, setWorldEmoji] = useState('');
+
+    const [landNum, setLandNum] = useState(0);
+
+    function obtainWorld() {
+        fetch(`/api/world/${world_id}`)
+        .then(response => response.json())
+        .then(json => {
+            setWorldName(json.name);
+            setWorldEmoji(json.emoji_icon);
+        });
+    }
+
+    function obtainWorldStats() {
+        fetch(`/api/world/${world_id}/stats`)
+        .then(response => response.json())
+        .then(json => {
+            setLandNum(json.land_num);
+        });
+    }
+
+    useEffect(() => {
+        obtainWorld();
+        obtainWorldStats();
+    }, []);
+
+    return (
+        <>
+            <h1>{worldEmoji} {worldName}</h1>
+
+            <p><a href={`/world/${world_id}`}>&lt; Back</a></p>
+
+            <ul>
+                <li><b>Lands</b>: {landNum}</li>
+            </ul>
+        </>
+    )
+}

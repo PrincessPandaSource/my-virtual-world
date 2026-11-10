@@ -64,14 +64,7 @@ def hello_world():
 @app.route("/api/worlds")
 def get_worlds():
     worlds = db.session.execute(db.select(World)).scalars().all()
-    json_dump = json.dumps(worlds)
-    json_obj = json.loads(json_dump)
-
-    # Get amount of lands per world
-    for item in json_obj:
-        item['land_num'] = count_worlds_lands(item['world_id'])
-
-    return json.jsonify(json_obj)
+    return json.jsonify(worlds)
 
 @app.route("/api/worlds/add", methods=["POST"])
 def add_world_api():
@@ -113,6 +106,14 @@ def delete_world(id):
     db.session.delete(world)
     db.session.commit()
     return world.name
+
+@app.route("/api/world/<int:id>/stats")
+def get_world_stats(id):
+    stats = {}
+
+    stats["land_num"] = count_worlds_lands(id)
+
+    return json.jsonify(stats)
 
 # Land API
 @app.route("/api/world/<int:id>/lands")
