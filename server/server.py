@@ -1,6 +1,6 @@
 from flask import Flask, json, request
 from flask_sqlalchemy import SQLAlchemy
-from sqlalchemy import Integer, String, ForeignKey, func
+from sqlalchemy import Integer, String, ForeignKey, func, text
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from dataclasses import dataclass
 
@@ -120,6 +120,11 @@ def get_world_stats(id):
     # Area by type stats
     stats["continent_num"] = db.session.execute(db.select(func.count("lands.land_id")).select_from(Land).filter_by(world_id=id, land_type="Continent")).scalar_one()
     stats["island_num"] = db.session.execute(db.select(func.count("lands.land_id")).select_from(Land).filter_by(world_id=id, land_type="Island")).scalar_one()
+    count_towns = func.count(Town.town_id)
+    towns_by_biome = db.session.execute(db.select(Town.biome, count_towns).select_from(Town).join(Country).join(Land).filter_by(world_id=id).group_by(Town.biome)).columns(Town.biome, count_towns).all()
+    towns_by_biome = [tuple(row) for row in towns_by_biome]
+    towns_by_biome = [{"biome": tuple[0], "count": tuple[1]} for tuple in towns_by_biome]
+    stats["towns_by_biome"] = towns_by_biome
 
     return json.jsonify(stats)
 

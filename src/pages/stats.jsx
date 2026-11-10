@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import { useParams } from "react-router";
 
 export default function Statistics() {
@@ -12,6 +12,7 @@ export default function Statistics() {
     const [townNum, setTownNum] = useState(0);
     const [continentNum, setContinentNum] = useState(0);
     const [islandNum, setIslandNum] = useState(0);
+    const [townsByBiome, setTownsByBiome] = useState([]);
 
     function obtainWorld() {
         fetch(`/api/world/${world_id}`)
@@ -31,6 +32,7 @@ export default function Statistics() {
             setTownNum(json.town_num);
             setContinentNum(json.continent_num);
             setIslandNum(json.island_num);
+            setTownsByBiome(json.towns_by_biome);
         });
     }
 
@@ -56,7 +58,14 @@ export default function Statistics() {
                     </ul>
                 </li>
                 <li><b>Countries</b>: {countryNum}</li>
-                <li><b>Towns</b>: {townNum}</li>
+                <li>
+                    <b>Towns</b>: {townNum}
+                    <ul>
+                        {townsByBiome.map(el =>
+                            <li><b>{el.biome}</b>: {el.count}</li>
+                        )}
+                    </ul>
+                </li>
             </ul>
         </>
     )
