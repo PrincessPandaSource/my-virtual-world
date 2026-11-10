@@ -51,7 +51,6 @@ export default function Landing() {
                         <div className="world-list-entry">
                             <p><b>{world.emoji_icon} {world.name}</b></p>
                             <p>{world.owner}</p>
-                            <p>{world.land_num} land{(world.land_num != 1) ? "s" : ""}</p>
                         </div>
                     </a>
                 ))}
