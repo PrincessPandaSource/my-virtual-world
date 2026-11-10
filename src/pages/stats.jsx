@@ -8,6 +8,7 @@ export default function Statistics() {
     const [worldEmoji, setWorldEmoji] = useState('');
 
     const [landNum, setLandNum] = useState(0);
+    const [countryNum, setCountryNum] = useState(0);
 
     function obtainWorld() {
         fetch(`/api/world/${world_id}`)
@@ -23,6 +24,7 @@ export default function Statistics() {
         .then(response => response.json())
         .then(json => {
             setLandNum(json.land_num);
+            setCountryNum(json.country_num);
         });
     }
 
@@ -37,8 +39,11 @@ export default function Statistics() {
 
             <p><a href={`/world/${world_id}`}>&lt; Back</a></p>
 
+            <h2>Stats</h2>
+            
             <ul>
                 <li><b>Lands</b>: {landNum}</li>
+                <li><b>Countries</b>: {countryNum}</li>
             </ul>
         </>
     )

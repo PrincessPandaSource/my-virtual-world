@@ -112,6 +112,8 @@ def get_world_stats(id):
     stats = {}
 
     stats["land_num"] = count_worlds_lands(id)
+    # Gotta use single queries instead of looping through
+    stats["country_num"] = db.session.execute(db.select(func.count("countries.country_id")).select_from(Country).join(Land).filter_by(world_id=id)).scalar_one()
 
     return json.jsonify(stats)
 
