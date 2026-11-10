@@ -10,6 +10,8 @@ export default function Statistics() {
     const [landNum, setLandNum] = useState(0);
     const [countryNum, setCountryNum] = useState(0);
     const [townNum, setTownNum] = useState(0);
+    const [continentNum, setContinentNum] = useState(0);
+    const [islandNum, setIslandNum] = useState(0);
 
     function obtainWorld() {
         fetch(`/api/world/${world_id}`)
@@ -27,6 +29,8 @@ export default function Statistics() {
             setLandNum(json.land_num);
             setCountryNum(json.country_num);
             setTownNum(json.town_num);
+            setContinentNum(json.continent_num);
+            setIslandNum(json.island_num);
         });
     }
 
@@ -44,7 +48,13 @@ export default function Statistics() {
             <h2>Stats</h2>
 
             <ul>
-                <li><b>Lands</b>: {landNum}</li>
+                <li>
+                    <b>Lands</b>: {landNum}
+                    <ul>
+                        <li><b>Continents</b>: {continentNum}</li>
+                        <li><b>Islands</b>: {islandNum}</li>
+                    </ul>
+                </li>
                 <li><b>Countries</b>: {countryNum}</li>
                 <li><b>Towns</b>: {townNum}</li>
             </ul>

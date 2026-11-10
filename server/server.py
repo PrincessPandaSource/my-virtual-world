@@ -111,10 +111,15 @@ def delete_world(id):
 def get_world_stats(id):
     stats = {}
 
+    # Broad stats
     stats["land_num"] = count_worlds_lands(id)
     # Gotta use single queries instead of looping through
     stats["country_num"] = db.session.execute(db.select(func.count("countries.country_id")).select_from(Country).join(Land).filter_by(world_id=id)).scalar_one()
-    stats["town_num"] = db.session.execute(db.select(func.count("countries.country_id")).select_from(Town).join(Country).join(Land).filter_by(world_id=id)).scalar_one()
+    stats["town_num"] = db.session.execute(db.select(func.count("towns.town_id")).select_from(Town).join(Country).join(Land).filter_by(world_id=id)).scalar_one()
+
+    # Area by type stats
+    stats["continent_num"] = db.session.execute(db.select(func.count("lands.land_id")).select_from(Land).filter_by(world_id=id, land_type="Continent")).scalar_one()
+    stats["island_num"] = db.session.execute(db.select(func.count("lands.land_id")).select_from(Land).filter_by(world_id=id, land_type="Island")).scalar_one()
 
     return json.jsonify(stats)
 
