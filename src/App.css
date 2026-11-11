@@ -97,3 +97,8 @@
     border: 1px solid #000;
     object-fit: cover;
 }
+
+.stats-container {
+    display: flex;
+    justify-content: space-evenly;
+}

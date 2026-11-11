@@ -59,77 +59,85 @@ export default function Statistics() {
 
             <h2>Stats</h2>
 
-            <ul>
-                <li>
-                    <b>Lands</b>: {landNum}
+            <div className="stats-container">
+                <div>
                     <ul>
-                        <li><b>Continents</b>: {continentNum}</li>
-                        <li><b>Islands</b>: {islandNum}</li>
+                        <li>
+                            <b>Lands</b>: {landNum}
+                            <ul>
+                                <li><b>Continents</b>: {continentNum}</li>
+                                <li><b>Islands</b>: {islandNum}</li>
+                            </ul>
+                        </li>
+                        <li><b>Countries</b>: {countryNum}</li>
+                        <li>
+                            <b>Towns</b>: {townNum}
+                            <ul>
+                                {townsByBiome.map(el =>
+                                    <li><b>{el.biome}</b>: {el.count}</li>
+                                )}
+                            </ul>
+                        </li>
+                        <li>
+                            <b>Inhabitants</b>: {inhabitantNum}
+                                <ul>
+                                    <li><b>By pronouns</b>:
+                                        <ul>
+                                        {inhabitantsByPronouns.map(el =>
+                                            <li><b>{el.pronouns}</b>: {el.count}</li>
+                                        )}
+                                        </ul>
+                                    </li>
+
+                                    <li><b>By species</b>:
+                                        <ul>
+                                        {inhabitantsBySpecies.map(el =>
+                                            <li><b>{el.species}</b>: {el.count}</li>
+                                        )}
+                                        </ul>
+                                    </li>
+                                </ul>
+                        </li>
                     </ul>
-                </li>
-                <li><b>Countries</b>: {countryNum}</li>
-                <li>
-                    <b>Towns</b>: {townNum}
+                </div>
+                
+                <div>
+                    <h3>Full area directory</h3>
                     <ul>
-                        {townsByBiome.map(el =>
-                            <li><b>{el.biome}</b>: {el.count}</li>
+                        {landDirect.map(land => 
+                            <li>
+                                <a href={`/world/${world_id}/land/${land.id}`}>{land.name}</a>
+                                <ul>
+                                    {land.countries.map(country =>
+                                        <li>
+                                            <a href={`/world/${world_id}/land/${land.id}/country/${country.id}`}>{country.name}</a>
+                                            <ul>
+                                                {country.towns.map(town =>
+                                                    <li>
+                                                        <a href={`/world/${world_id}/land/${land.id}/country/${country.id}/town/${town.id}`}>{town.name}</a>
+                                                    </li>
+                                                )}
+                                            </ul>
+                                        </li>
+                                    )}
+                                </ul>
+                            </li>
                         )}
                     </ul>
-                </li>
-                <li>
-                    <b>Inhabitants</b>: {inhabitantNum}
-                        <ul>
-                            <li><b>By pronouns</b>:
-                                <ul>
-                                {inhabitantsByPronouns.map(el =>
-                                    <li><b>{el.pronouns}</b>: {el.count}</li>
-                                )}
-                                </ul>
+                </div>
+                
+                <div>
+                    <h3>Full inhabitant list</h3>
+                    <ul>
+                        {inhabitantList.map(inhabitant => 
+                            <li>
+                                <a href={`/world/${world_id}/inhabitant/${inhabitant.id}`}>{inhabitant.name}</a><br/>
+                                Currently in the town <a href={`/world/${world_id}/land/${inhabitant.town.land_id}/country/${inhabitant.town.country_id}/town/${inhabitant.town.id}`}>{inhabitant.town.name}</a>
                             </li>
-
-                            <li><b>By species</b>:
-                                <ul>
-                                {inhabitantsBySpecies.map(el =>
-                                    <li><b>{el.species}</b>: {el.count}</li>
-                                )}
-                                </ul>
-                            </li>
-                        </ul>
-                </li>
-            </ul>
-
-            <h3>Full area directory</h3>
-            <ul>
-                {landDirect.map(land => 
-                    <li>
-                        <a href={`/world/${world_id}/land/${land.id}`}>{land.name}</a>
-                        <ul>
-                            {land.countries.map(country =>
-                                <li>
-                                    <a href={`/world/${world_id}/land/${land.id}/country/${country.id}`}>{country.name}</a>
-                                    <ul>
-                                        {country.towns.map(town =>
-                                            <li>
-                                                <a href={`/world/${world_id}/land/${land.id}/country/${country.id}/town/${town.id}`}>{town.name}</a>
-                                            </li>
-                                        )}
-                                    </ul>
-                                </li>
-                            )}
-                        </ul>
-                    </li>
-                )}
-            </ul>
-
-            <h3>Full inhabitant list</h3>
-            <ul>
-                {inhabitantList.map(inhabitant => 
-                    <li>
-                        <a href={`/world/${world_id}/inhabitant/${inhabitant.id}`}>{inhabitant.name}</a><br/>
-                        Currently in the town <a href={`/world/${world_id}/land/${inhabitant.town.land_id}/country/${inhabitant.town.country_id}/town/${inhabitant.town.id}`}>{inhabitant.town.name}</a>
-                    </li>
-                )}
-            </ul>
+                        )}
+                    </ul>
+                </div>
+            </div>
         </>
     )
 }
