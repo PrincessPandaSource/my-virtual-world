@@ -113,7 +113,7 @@ export default function Town() {
     }
 
     function deleteThisTown() {
-        if (!confirm("Do you really want to delete this town? This CANNOT be undone.")) {
+        if (!confirm("Do you really want to delete this town? This CANNOT be undone. This will ALSO include its inhabitants!")) {
             return;
         }
 
