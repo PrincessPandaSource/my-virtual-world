@@ -180,6 +180,10 @@ def get_world_stats(id):
         land_list[idx]["countries"] = [{"id": country[0], "name": country[1], "towns": [{"id": town[0], "name": town[1]} for town in town_list if town[2] == country[0]]} for country in country_list if country[2] == land_id]
     stats["land_direct"] = land_list
 
+    # List of inhabitants
+    inhabitant_list = db.session.execute(db.select(Inhabitant.inhabitant_id, Inhabitant.name, Inhabitant.curr_town_id, Town.name, Country.country_id, Land.land_id).select_from(Inhabitant).join(Town).join(Country).join(Land).filter(Land.world_id==id)).all()
+    stats["inhabitant_list"] = [{"id": row[0], "name": row[1], "town": {"id": row[2], "name": row[3], "country_id": row[4], "land_id": row[5]} } for row in inhabitant_list]
+
     return json.jsonify(stats)
 
 # Land API

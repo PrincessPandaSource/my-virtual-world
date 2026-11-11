@@ -17,6 +17,7 @@ export default function Statistics() {
     const [inhabitantsByPronouns, setInhabitantsByPronouns] = useState([]);
     const [inhabitantsBySpecies, setInhabitantsBySpecies] = useState([]);
     const [landDirect, setLandDirect] = useState([]);
+    const [inhabitantList, setInhabitantList] = useState([]);
 
     function obtainWorld() {
         fetch(`/api/world/${world_id}`)
@@ -41,6 +42,7 @@ export default function Statistics() {
             setInhabitantsByPronouns(json.inhabitants_by_pronouns);
             setInhabitantsBySpecies(json.inhabitants_by_species);
             setLandDirect(json.land_direct);
+            setInhabitantList(json.inhabitant_list);
         });
     }
 
@@ -115,6 +117,16 @@ export default function Statistics() {
                                 </li>
                             )}
                         </ul>
+                    </li>
+                )}
+            </ul>
+
+            <h3>Full inhabitant list</h3>
+            <ul>
+                {inhabitantList.map(inhabitant => 
+                    <li>
+                        <a href={`/world/${world_id}/inhabitant/${inhabitant.id}`}>{inhabitant.name}</a><br/>
+                        Currently in the town <a href={`/world/${world_id}/land/${inhabitant.town.land_id}/country/${inhabitant.town.country_id}/town/${inhabitant.town.id}`}>{inhabitant.town.name}</a>
                     </li>
                 )}
             </ul>
