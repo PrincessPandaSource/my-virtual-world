@@ -6,6 +6,7 @@ import Land from './pages/land'
 import Country from './pages/country'
 import Town from './pages/town'
 import Statistics from './pages/stats'
+import Inhabitant from './pages/inhabitant'
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
             <Route path="world/:world_id/land/:land_id/country/:country_id" element={<Country />} />
             <Route path="world/:world_id/land/:land_id/country/:country_id/town/:town_id" element={<Town />} />
             <Route path="world/:world_id/stats" element={<Statistics />} />
+            <Route path="world/:world_id/inhabitant/:inhabitant_id" element={<Inhabitant />} />
         </Routes>
       </BrowserRouter>
     </>

@@ -322,3 +322,27 @@ def add_inhabitant(id):
     db.session.commit()
 
     return new_inhabitant.name
+
+@app.route("/api/inhabitant/<int:id>")
+def get_inhabitant(id):
+    inhabitant = db.get_or_404(Inhabitant, id)
+    return json.jsonify(inhabitant)
+
+@app.route("/api/inhabitant/<int:id>/edit", methods=["POST"])
+def edit_inhabitant(id):
+    inhabitant = db.get_or_404(Inhabitant, id)
+    inhabitant.name = request.form["inhabitant-name"]
+    inhabitant.avatar_url = request.form["avatar-url"]
+    inhabitant.age = request.form["age"]
+    inhabitant.pronouns = request.form["pronouns"]
+    inhabitant.species = request.form["species"]
+    db.session.commit()
+
+    return inhabitant.name
+
+@app.route("/api/inhabitant/<int:id>/delete", methods=["POST"])
+def delete_inhabitant(id):
+    inhabitant = db.get_or_404(Inhabitant, id)
+    db.session.delete(inhabitant)
+    db.session.commit()
+    return inhabitant.name
