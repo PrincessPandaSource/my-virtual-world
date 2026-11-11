@@ -77,3 +77,23 @@
 .land-entry-link {
     color: #000;
 }
+
+.inhabitant-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 220px);
+    gap: 20px;
+}
+
+.inhabitant-list-entry {
+    height: fit-content;
+    width: 200px;
+    padding: 10px;
+    border: 1px solid #000;
+    background-color: #fff;
+    text-align: center;
+}
+
+.inhabitant-avatar {
+    border: 1px solid #000;
+    object-fit: cover;
+}

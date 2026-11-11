@@ -3,6 +3,7 @@ from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import Integer, String, ForeignKey, func, text
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from dataclasses import dataclass
+from flask_migrate import Migrate
 
 class Base(DeclarativeBase):
     pass
@@ -48,9 +49,23 @@ class Town(db.Model):
     quadrant: Mapped[str]
     biome: Mapped[str]
 
+@dataclass
+class Inhabitant(db.Model):
+    __tablename__ = "inhabitants"
+
+    inhabitant_id: Mapped[int] = mapped_column(primary_key=True)
+    curr_town_id: Mapped[int] = mapped_column(ForeignKey("towns.town_id"))
+    name: Mapped[str]
+    avatar_url: Mapped[str] = mapped_column(server_default="https://upload.wikimedia.org/wikipedia/commons/7/70/Example.png")
+    age: Mapped[int]
+    pronouns: Mapped[str]
+    species: Mapped[str]
+
 app = Flask(__name__)
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///worlds.db"
 db.init_app(app)
+
+migrate = Migrate(app, db)
 
 with app.app_context():
     db.create_all()
@@ -286,3 +301,24 @@ def delete_town(id):
     db.session.delete(town)
     db.session.commit()
     return town.name
+
+# Inhabitants API
+@app.route("/api/town/<int:id>/inhabitants")
+def get_towns_inhabitants(id):
+    inhabitants = db.session.execute(db.select(Inhabitant).filter_by(curr_town_id=id)).scalars().all()
+    return json.jsonify(inhabitants)
+
+@app.route("/api/town/<int:id>/inhabitants/add", methods=["POST"])
+def add_inhabitant(id):
+    new_inhabitant = Inhabitant(
+        curr_town_id=id,
+        name=request.form["inhabitant-name"],
+        avatar_url=request.form["avatar-url"],
+        age=request.form["age"],
+        pronouns=request.form["pronouns"],
+        species=request.form["species"]
+    )
+    db.session.add(new_inhabitant)
+    db.session.commit()
+
+    return new_inhabitant.name

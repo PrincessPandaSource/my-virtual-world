@@ -3,6 +3,8 @@ import { useParams } from "react-router";
 
 import QuadrantSelect from '../components/quadrant-select';
 import BiomeSelect from '../components/biome-select';
+import PronounsSelect from '../components/pronouns-select';
+import SpeciesSelect from '../components/species-select';
 
 export default function Town() {
     let { world_id, land_id, country_id, town_id } = useParams();
@@ -18,18 +20,13 @@ export default function Town() {
     const [townName, setTownName] = useState('');
     const [townQuadrant, setTownQuadrant] = useState('');
     const [townBiome, setTownBiome] = useState('');
-    const [inhabitants, setInhabitants] = useState({
-        "northwest": [],
-        "northeast": [],
-        "southwest": [],
-        "southeast": []
-    });
+    const [inhabitants, setInhabitants] = useState([]);
 
     const [editTownName, setEditTownName] = useState('');
     const [editTownQuadrant, setEditTownQuadrant] = useState('');
     const [editTownBiome, setEditTownBiome] = useState('');
 
-    /*const addInhabitantModalRef = useRef(null);*/
+    const addInhabitantModalRef = useRef(null);
     const editTownModalRef = useRef(null);
 
     function obtainTown() {
@@ -71,43 +68,34 @@ export default function Town() {
         });
     }
 
-    /*function loadTowns() {
-        fetch(`/api/land/${land_id}/countries`)
+    function loadInhabitants() {
+        fetch(`/api/town/${town_id}/inhabitants`)
         .then(response => response.json())
-        .then(json => {
-            let countries_dict = {
-                "northwest": [],
-                "northeast": [],
-                "southwest": [],
-                "southeast": []
-            };
-            json.forEach((el) => countries_dict[el.quadrant].push(el));
-            setCountries(countries_dict);
-        });
-    }*/
+        .then(json => setInhabitants(json));
+    }
 
     useEffect(() => {
         obtainTown();
         obtainWorldInfo();
         obtainLandInfo();
         obtainCountryInfo();
-        /*loadTowns();*/
+        loadInhabitants();
     }, []);
 
-    /*function addTown(e) {
+    function addInhabitant(e) {
         e.preventDefault();
 
         const form = e.target;
         const formData = new FormData(form);
 
-        addCountryModalRef.current.close();
+        addInhabitantModalRef.current.close();
 
-        fetch(`/api/land/${land_id}/countries/add`, {
+        fetch(`/api/town/${town_id}/inhabitants/add`, {
             method: 'POST',
             body: formData
         })
-        .then(response => loadTowns());
-    }*/
+        .then(response => loadInhabitants());
+    }
 
     function editTown(e) {
         e.preventDefault();
@@ -141,60 +129,45 @@ export default function Town() {
             <h1>{townName}</h1>
             <p>{townBiome} town in the {townQuadrant.toLowerCase()} of {countryName}</p>
 
-            {/*<button command="show-modal" commandfor="add-country-modal">Add new country</button>*/} <button command="show-modal" commandfor="edit-town-modal">Edit town</button> <button onClick={deleteThisTown}>Delete town</button>
+            <button command="show-modal" commandfor="add-inhabitant-modal">Add new inhabitant</button> <button command="show-modal" commandfor="edit-town-modal">Edit town</button> <button onClick={deleteThisTown}>Delete town</button>
 
-            <div className="quadrant-area">
-                <div className="quadrant town-quadrant" id="nw-quadrant">
-                    {inhabitants["northwest"].map((country) => (
-                        <div key={country.country_id} className="quadrant-entry country-entry">
-                            <p><b>{country.emoji_icon} {country.name}</b></p>
+            <div className="inhabitant-list">
+                {inhabitants.map((inhabitant) => (
+                    <a key={inhabitant.inhabitant_id} className="world-list-link" href={`/world/${world_id}/inhabitant/${inhabitant.inhabitant_id}`}>
+                        <div className="inhabitant-list-entry">
+                            <img src={inhabitant.avatar_url} height={75} width={75} className="inhabitant-avatar"/>
+                            <p><b>{inhabitant.name}</b></p>
+                            <p>{inhabitant.age} years</p>
+                            <p>{inhabitant.pronouns}</p>
+                            <p>{inhabitant.species}</p>
                         </div>
-                    ))}
-                </div>
-
-                <div className="quadrant town-quadrant" id="ne-quadrant">
-                    {inhabitants["northeast"].map((country) => (
-                        <div key={country.country_id} className="quadrant-entry country-entry">
-                            <p><b>{country.emoji_icon} {country.name}</b></p>
-                        </div>
-                    ))}
-                </div>
-
-                <div className="quadrant town-quadrant" id="sw-quadrant">
-                    {inhabitants["southwest"].map((country) => (
-                        <div key={country.country_id} className="quadrant-entry country-entry">
-                            <p><b>{country.emoji_icon} {country.name}</b></p>
-                        </div>
-                    ))}
-                </div>
-
-                <div className="quadrant town-quadrant" id="se-quadrant">
-                    {inhabitants["southeast"].map((country) => (
-                        <div key={country.country_id} className="quadrant-entry country-entry">
-                            <p><b>{country.emoji_icon} {country.name}</b></p>
-                        </div>
-                    ))}
-                </div>
+                    </a>
+                ))}
             </div>
 
-            {/*<dialog id="add-country-modal" ref={addCountryModalRef}>
-                <form method="post" onSubmit={addCountry}>
+            <dialog id="add-inhabitant-modal" ref={addInhabitantModalRef}>
+                <form method="post" onSubmit={addInhabitant}>
                     <div>
-                        <label for="country-name">Country name: </label>
-                        <input type="text" name="country-name" id="country-name" required />
-                    </div>
-                    <QuadrantSelect/>
-                    <div>
-                        <label for="emoji-input">Emoji icon: </label>
-                        <input type="text" name="emoji-input" id="emoji-input" required />
+                        <label for="inhabitant-name">Inhabitant name: </label>
+                        <input type="text" name="inhabitant-name" id="inhabitant-name" required />
                     </div>
                     <div>
-                        <input type="submit" value="Add country" />
+                        <label for="avatar-url">Avatar URL: </label>
+                        <input type="text" name="avatar-url" id="avatar-url" defaultValue="https://upload.wikimedia.org/wikipedia/commons/7/70/Example.png" required />
+                    </div>
+                    <div>
+                        <label for="age">Age: </label>
+                        <input type="number" name="age" id="age" required />
+                    </div>
+                    <PronounsSelect/>
+                    <SpeciesSelect/>
+                    <div>
+                        <input type="submit" value="Add inhabitant" />
                     </div>
                 </form>
 
-                <button commandfor="add-country-modal" command="close">Close</button>
-            </dialog>*/}
+                <button commandfor="add-inhabitant-modal" command="close">Close</button>
+            </dialog>
 
             <dialog id="edit-town-modal" ref={editTownModalRef}>
                 <form method="post" onSubmit={editTown}>
