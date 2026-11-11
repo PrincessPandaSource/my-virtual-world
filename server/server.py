@@ -140,15 +140,28 @@ def get_world_stats(id):
     # Gotta use single queries instead of looping through
     stats["country_num"] = db.session.execute(db.select(func.count("countries.country_id")).select_from(Country).join(Land).filter_by(world_id=id)).scalar_one()
     stats["town_num"] = db.session.execute(db.select(func.count("towns.town_id")).select_from(Town).join(Country).join(Land).filter_by(world_id=id)).scalar_one()
+    stats["inhabitant_num"] = db.session.execute(db.select(func.count(Inhabitant.inhabitant_id)).select_from(Inhabitant).join(Town).join(Country).join(Land).filter_by(world_id=id)).scalar_one()
 
     # Area by type stats
     stats["continent_num"] = db.session.execute(db.select(func.count("lands.land_id")).select_from(Land).filter_by(world_id=id, land_type="Continent")).scalar_one()
     stats["island_num"] = db.session.execute(db.select(func.count("lands.land_id")).select_from(Land).filter_by(world_id=id, land_type="Island")).scalar_one()
+
+    # Towns by biome
     count_towns = func.count(Town.town_id)
     towns_by_biome = db.session.execute(db.select(Town.biome, count_towns).select_from(Town).join(Country).join(Land).filter_by(world_id=id).group_by(Town.biome)).columns(Town.biome, count_towns).all()
-    towns_by_biome = [tuple(row) for row in towns_by_biome]
-    towns_by_biome = [{"biome": tuple[0], "count": tuple[1]} for tuple in towns_by_biome]
+    towns_by_biome = [{"biome": row[0], "count": row[1]} for row in towns_by_biome]
     stats["towns_by_biome"] = towns_by_biome
+
+    # Inhabitants by pronouns
+    count_inhabitants = func.count(Inhabitant.inhabitant_id)
+    inhabitants_by_pronouns = db.session.execute(db.select(Inhabitant.pronouns, count_inhabitants).select_from(Inhabitant).join(Town).join(Country).join(Land).filter_by(world_id=id).group_by(Inhabitant.pronouns)).columns(Inhabitant.pronouns, count_inhabitants).all()
+    inhabitants_by_pronouns = [{"pronouns": row[0], "count": row[1]} for row in inhabitants_by_pronouns]
+    stats["inhabitants_by_pronouns"] = inhabitants_by_pronouns
+
+    # Inhabitants by species
+    inhabitants_by_species = db.session.execute(db.select(Inhabitant.species, count_inhabitants).select_from(Inhabitant).join(Town).join(Country).join(Land).filter_by(world_id=id).group_by(Inhabitant.species)).columns(Inhabitant.species, count_inhabitants).all()
+    inhabitants_by_species = [{"species": row[0], "count": row[1]} for row in inhabitants_by_species]
+    stats["inhabitants_by_species"] = inhabitants_by_species
 
     # Nested list (directory) of lands and their countries and towns
     land_list = []

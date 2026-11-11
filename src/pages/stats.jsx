@@ -10,9 +10,12 @@ export default function Statistics() {
     const [landNum, setLandNum] = useState(0);
     const [countryNum, setCountryNum] = useState(0);
     const [townNum, setTownNum] = useState(0);
+    const [inhabitantNum, setInhabitantNum] = useState(0);
     const [continentNum, setContinentNum] = useState(0);
     const [islandNum, setIslandNum] = useState(0);
     const [townsByBiome, setTownsByBiome] = useState([]);
+    const [inhabitantsByPronouns, setInhabitantsByPronouns] = useState([]);
+    const [inhabitantsBySpecies, setInhabitantsBySpecies] = useState([]);
     const [landDirect, setLandDirect] = useState([]);
 
     function obtainWorld() {
@@ -31,9 +34,12 @@ export default function Statistics() {
             setLandNum(json.land_num);
             setCountryNum(json.country_num);
             setTownNum(json.town_num);
+            setInhabitantNum(json.inhabitant_num);
             setContinentNum(json.continent_num);
             setIslandNum(json.island_num);
             setTownsByBiome(json.towns_by_biome);
+            setInhabitantsByPronouns(json.inhabitants_by_pronouns);
+            setInhabitantsBySpecies(json.inhabitants_by_species);
             setLandDirect(json.land_direct);
         });
     }
@@ -67,6 +73,26 @@ export default function Statistics() {
                             <li><b>{el.biome}</b>: {el.count}</li>
                         )}
                     </ul>
+                </li>
+                <li>
+                    <b>Inhabitants</b>: {inhabitantNum}
+                        <ul>
+                            <li><b>By pronouns</b>:
+                                <ul>
+                                {inhabitantsByPronouns.map(el =>
+                                    <li><b>{el.pronouns}</b>: {el.count}</li>
+                                )}
+                                </ul>
+                            </li>
+
+                            <li><b>By species</b>:
+                                <ul>
+                                {inhabitantsBySpecies.map(el =>
+                                    <li><b>{el.species}</b>: {el.count}</li>
+                                )}
+                                </ul>
+                            </li>
+                        </ul>
                 </li>
             </ul>
 
