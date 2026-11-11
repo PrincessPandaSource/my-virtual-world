@@ -122,6 +122,15 @@ def delete_world(id):
     db.session.commit()
     return world.name
 
+@app.route("/api/world/<int:id>/towns")
+def get_worlds_towns(id):
+    country_list = db.session.execute(db.select(Country.country_id, Country.name).join(Land).filter(Land.world_id==id)).all()
+    town_list = db.session.execute(db.select(Town.town_id, Town.name, Country.country_id).join(Country).join(Land).filter(Land.world_id==id)).all()
+
+    town_list_final = [{"country_id": country[0], "country_name": country[1], "towns": [{"id": town[0], "name": town[1]} for town in town_list if town[2] == country[0]]} for country in country_list]
+
+    return json.jsonify(town_list_final)
+
 @app.route("/api/world/<int:id>/stats")
 def get_world_stats(id):
     stats = {}
@@ -285,6 +294,23 @@ def get_town(id):
     town = db.get_or_404(Town, id)
     return json.jsonify(town)
 
+@app.route("/api/town/<int:id>/all-areas")
+def get_town_all_areas(id):
+    info = {
+        "name": "",
+        "id": 0,
+        "country_id": 0,
+        "land_id": 0
+    }
+
+    town = db.get_or_404(Town, id)
+    info["name"] = town.name
+    info["id"] = town.town_id
+    info["country_id"] = town.country_id
+    info["land_id"] = db.get_or_404(Country, town.country_id).land_id
+
+    return json.jsonify(info)
+
 @app.route("/api/town/<int:id>/edit", methods=["POST"])
 def edit_town(id):
     town = db.get_or_404(Town, id)
@@ -336,6 +362,14 @@ def edit_inhabitant(id):
     inhabitant.age = request.form["age"]
     inhabitant.pronouns = request.form["pronouns"]
     inhabitant.species = request.form["species"]
+    db.session.commit()
+
+    return inhabitant.name
+
+@app.route("/api/inhabitant/<int:id>/move/<int:town_id>", methods=["POST"])
+def move_inhabitant(id, town_id):
+    inhabitant = db.get_or_404(Inhabitant, id)
+    inhabitant.curr_town_id = town_id
     db.session.commit()
 
     return inhabitant.name
