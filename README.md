@@ -1,16 +1,24 @@
-# React + Vite
+# My Virtual World
+A React, Flask, and SQLAlchemy project I made for the Information Systems class at college. It is a simple, web-based sandbox for creating worlds with its lands, countries, towns, and inhabitants, like a big, text-based dollhouse.
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## How to run locally
+Python, Node.js, and NPM are all required. Installation links: [Python](https://www.python.org/downloads/), [Node.js and NPM](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm)
 
-Currently, two official plugins are available:
+First, download all the source code as a ZIP file and unzip it. Then, in the terminal, with the current directory set to the source code's, install all frontend dependencies with this command:
+```
+npm i
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Then, go to the server director with the command `cd server` and install all backend dependencies with the following commands:
+```
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+```
 
-## React Compiler
+To simultaneously launch the backend server and the website, within the root directory of the source code, run this command:
+```
+npm start
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+To run only the server, run `npm run server`. To run only the website, run `npm run dev`.
