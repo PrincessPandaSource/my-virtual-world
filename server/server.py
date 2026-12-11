@@ -1,6 +1,6 @@
 from flask import Flask, json, request
 from flask_sqlalchemy import SQLAlchemy
-from sqlalchemy import Integer, String, ForeignKey, func, text
+from sqlalchemy import Integer, String, ForeignKey, Index, func, text
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from dataclasses import dataclass
 from flask_migrate import Migrate
@@ -60,6 +60,12 @@ class Inhabitant(db.Model):
     age: Mapped[int]
     pronouns: Mapped[str]
     species: Mapped[str]
+
+# Indexes
+Index("idx_land", Land.world_id, Land.land_id)
+Index("idx_country", Country.land_id, Country.country_id)
+Index("idx_town", Town.country_id, Town.town_id)
+Index("idx_inhabitant", Inhabitant.curr_town_id, Inhabitant.inhabitant_id)
 
 app = Flask(__name__)
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///worlds.db"
