@@ -27,3 +27,4 @@ plan.md
 __pycache__
 server/instance
 server/migrations
+venv

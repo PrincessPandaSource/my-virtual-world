@@ -12,7 +12,8 @@ npm i
 Then, go to the server director with the command `cd server` and install all backend dependencies with the following commands:
 ```
 python -m venv venv
-venv\Scripts\activate
+source venv/bin/activate (on Mac/Linux)
+venv\Scripts\activate (on Windows)
 pip install -r requirements.txt
 ```
 
@@ -22,3 +23,5 @@ npm start
 ```
 
 To run only the server, run `npm run server`. To run only the website, run `npm run dev`.
+
+(If on Windows, to run the server, add `:windows` to the end of the command, as in `npm start:windows` or `npm run server:windows`).
