@@ -11,7 +11,7 @@ WORKDIR /app
 COPY --from=build-step /app/dist ./dist
 
 RUN mkdir ./server
-COPY server/requirements.txt server/.env ./server
+COPY server/requirements.txt server/.env ./server/
 COPY server/server-deploy.py ./server/server.py
 RUN pip install -r ./server/requirements.txt
 
