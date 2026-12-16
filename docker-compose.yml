@@ -1,0 +1,12 @@
+services:
+  main:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: my-virtual-world
+    ports:
+      - "3000:3000"
+    volumes:
+      - mvw-data:/app/server/instance
+volumes:
+  mvw-data:

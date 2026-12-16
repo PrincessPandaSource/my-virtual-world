@@ -25,3 +25,11 @@ npm start
 To run only the server, run `npm run server`. To run only the website, run `npm run dev`.
 
 (If on Windows, to run the server, add `:windows` to the end of the command, as in `npm start:windows` or `npm run server:windows`).
+
+## How to Dockerize
+*(This has only been tested on Linux/Ubuntu.)*
+
+Just run the following in the terminal:
+```
+docker compose up
+```
